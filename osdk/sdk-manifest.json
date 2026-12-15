@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-image2metahuman-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiImage2metahuman",
+  "ontologySha256": "e3e35f378ee46b10c96002f1978693b78c9a3a11fd43edbf4a32a31e65300f89",
+  "ontologyMetadataSha256": "1a15fc594083ee0a4cafb40eaa2c33f035122184c0f92f5611e165f0b8dbaa32",
+  "sdkTreeSha256": "4873668e663213c23ddc4276438b4f704d745379b06cc823f429f6ca73d71f77",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cc6d3256df3b67c31f8b909c00f1c9c62a6d4e15b44f4f7b9fc7356844618db1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3516077139516b35400bd64c4fe2a4bf743b0dcff915bb114c3767420acdcb69"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d53c1a730bc497c7a8d83ec23607036c2a91188c5bcd3a473ba6080eec50f811"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveMigration.ts",
+      "sha256": "3af717e9dd892d8f6c02261d219cb4e156d10bb8af99001461a74102bff423fa"
+    },
+    {
+      "path": "sdk/ontology/actions/recordExtraction.ts",
+      "sha256": "52abac3492e564b42c59567ffe365e0e2355a1503fa1f480a2f431ffe2888ce3"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBlueprint.ts",
+      "sha256": "9b894459c7a881c237965d7123f75fedcfcc002cef3dfe4489809306145c68b9"
+    },
+    {
+      "path": "sdk/ontology/actions/updateKotodamaSpec.ts",
+      "sha256": "3c9205a9517e3f6c55b20886fb3cd16f6bf7adae7401de1d643df0d1b34a1544"
+    },
+    {
+      "path": "sdk/ontology/actions/validateDeclaration.ts",
+      "sha256": "8da0cbc388fa9433bd0ff6526ccfa2efd5c4ccdb7b2f6920c7b7b3495d81c106"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2a7df0ee60795b1ef11bd55859c9599178f5e7a28972fae8676ff8bf3ab4ef9f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d9cec25db5818e4956f65ae817d59006e93dc4455f7907b7f95a9a1aa06effdc"
+    },
+    {
+      "path": "sdk/ontology/objects/AvatarGeneratorDeclaration.ts",
+      "sha256": "6b2f48f9ae375bbe65c746fc6f67500a185ea06352eb66bb8be62d0e00bb3985"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintManifest.ts",
+      "sha256": "e49ddbadc8ca77e961f1e88ee6c0a2bd7eb92d84c9811d55e04d67a8eb8012ef"
+    },
+    {
+      "path": "sdk/ontology/objects/ClojureScriptScaffold.ts",
+      "sha256": "b9024f8fcb162548c87e09d546a405c3309bad28856cc0f9ddf0ef8a35b71ee4"
+    },
+    {
+      "path": "sdk/ontology/objects/ExtractionProvenance.ts",
+      "sha256": "b406e37a2e878f0f228356ae888940fb28ae942ceee1a7e7ea20a11fc1e92dbb"
+    },
+    {
+      "path": "sdk/ontology/objects/KotodamaSpecification.ts",
+      "sha256": "8e3211f6b7893dd233cbc14b0bed530860c816a04a826b59c85dd45dfc32b06f"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationRecord.ts",
+      "sha256": "0b8db956face583f061a596ba5662ac6c1e5c690ea3e41384764de7c0a2ded2e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

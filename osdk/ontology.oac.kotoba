@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-image2metahuman
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.image2metahumanavatardeclaration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-image2metahuman")
+  (:iri-base "https://itonami.cloud/ns/image2metahuman-avatar-declaration#")
+
+  (class :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/declarationName :image2metahuman-avatar-declaration/isicRev5Code :image2metahuman-avatar-declaration/domainSlug :image2metahuman-avatar-declaration/declaredAt :image2metahuman-avatar-declaration/isActive])
+    (:invariant "isicRev5Code must be a valid ISIC Rev.5 code and domainSlug must be in the set of recognized domain slugs.")
+    (:meaning "Ensures that an AvatarGeneratorDeclaration always carries a valid ISIC Rev.5 classification code and that its domain slug matches the declar"))
+
+  (class :image2metahuman-avatar-declaration/ExtractionProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/sourceRevision :image2metahuman-avatar-declaration/sourcePath :image2metahuman-avatar-declaration/fileCount :image2metahuman-avatar-declaration/totalBytes :image2metahuman-avatar-declaration/extractedAt])
+    (:invariant "Once an ExtractionProvenance record is created, its sourceRevision, fileCount, and totalBytes fields must never be modified.")
+    (:meaning "Guarantees that extraction provenance records are immutable once created, reflecting the historical extraction event rather than current tre"))
+
+  (class :image2metahuman-avatar-declaration/KotodamaSpecification
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/specVersion :image2metahuman-avatar-declaration/inputModality :image2metahuman-avatar-declaration/outputModality :image2metahuman-avatar-declaration/lodsCovered :image2metahuman-avatar-declaration/hasFacsAnimation])
+    (:invariant "renderedOutput must match the actual rendered text produced by the scaffold at the time of recording.")
+    (:meaning "Tracks that the ClojureScript scaffold's renderedOutput field accurately reflects the actual rendered content, even when the scaffold is a p"))
+
+  (class :image2metahuman-avatar-declaration/ClojureScriptScaffold
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/scaffoldName :image2metahuman-avatar-declaration/buildTool :image2metahuman-avatar-declaration/renderedOutput :image2metahuman-avatar-declaration/hasTests :image2metahuman-avatar-declaration/lastModifiedAt])
+    (:invariant "MigrationRecord fields must reflect the source state at extraction time and must not be updated to reflect current tree contents.")
+    (:meaning "Enforces that migration records describe the extraction event only and must not be conflated with the current state of the repository tree."))
+
+  (class :image2metahuman-avatar-declaration/BlueprintManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/manifestId :image2metahuman-avatar-declaration/manifestName :image2metahuman-avatar-declaration/registryCategory :image2metahuman-avatar-declaration/waveNumber :image2metahuman-avatar-declaration/registeredAt])
+    (:invariant "inputModality, outputModality, lodsCovered, and hasFacsAnimation must all be non-null and lodsCovered must be between 0 and 3 inclusive.")
+    (:meaning "Ensures that a KotodamaSpecification fully describes the declared pipeline by covering input modality, output modality, LOD levels, and anim"))
+
+  (class :image2metahuman-avatar-declaration/MigrationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:image2metahuman-avatar-declaration/DomainGovernedArtifact])
+    (:primary-key :image2metahuman-avatar-declaration/entityId)
+    (:required [:image2metahuman-avatar-declaration/entityId :image2metahuman-avatar-declaration/migrationId :image2metahuman-avatar-declaration/sourceRepo :image2metahuman-avatar-declaration/sourceRevision :image2metahuman-avatar-declaration/migrationTimestamp :image2metahuman-avatar-declaration/isVerbatim])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of the extraction event from the source repository, tracking the migration event independently of the current tree state."))
+
+  (relation :image2metahuman-avatar-declaration/declaresGenerator
+    (:from :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration)
+    (:to :image2metahuman-avatar-declaration/KotodamaSpecification)
+    (:foreign-key :image2metahuman-avatar-declaration/entityId))
+
+  (relation :image2metahuman-avatar-declaration/hasExtractionProvenance
+    (:from :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration)
+    (:to :image2metahuman-avatar-declaration/ExtractionProvenance)
+    (:foreign-key :image2metahuman-avatar-declaration/entityId))
+
+  (relation :image2metahuman-avatar-declaration/containsScaffold
+    (:from :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration)
+    (:to :image2metahuman-avatar-declaration/ClojureScriptScaffold)
+    (:foreign-key :image2metahuman-avatar-declaration/entityId))
+
+  (relation :image2metahuman-avatar-declaration/registeredByManifest
+    (:from :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration)
+    (:to :image2metahuman-avatar-declaration/BlueprintManifest)
+    (:foreign-key :image2metahuman-avatar-declaration/entityId))
+
+  (relation :image2metahuman-avatar-declaration/migratedFrom
+    (:from :image2metahuman-avatar-declaration/ExtractionProvenance)
+    (:to :image2metahuman-avatar-declaration/MigrationRecord)
+    (:foreign-key :image2metahuman-avatar-declaration/entityId))
+
+  (action :image2metahuman-avatar-declaration/validate-declaration
+    (:target :image2metahuman-avatar-declaration/AvatarGeneratorDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema."))
+
+  (action :image2metahuman-avatar-declaration/record-extraction
+    (:target :image2metahuman-avatar-declaration/ExtractionProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates an extraction provenance record capturing source repository, revision, and file metrics."))
+
+  (action :image2metahuman-avatar-declaration/update-kotodama-spec
+    (:target :image2metahuman-avatar-declaration/KotodamaSpecification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes."))
+
+  (action :image2metahuman-avatar-declaration/register-blueprint
+    (:target :image2metahuman-avatar-declaration/BlueprintManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata."))
+
+  (action :image2metahuman-avatar-declaration/archive-migration
+    (:target :image2metahuman-avatar-declaration/MigrationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archives a migration record, marking it as historical provenance that is no longer active in the current tree."))
+
+)
