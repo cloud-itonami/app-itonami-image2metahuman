@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AvatarGeneratorDeclaration } from './AvatarGeneratorDeclaration.js';
-import type { MigrationRecord } from './MigrationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace ExtractionProvenance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,6 +25,8 @@ export namespace ExtractionProvenance {
     | 'extractedAt'
     | 'fileCount'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourcePath'
     | 'sourceRevision'
     | 'totalBytes'
@@ -32,11 +34,16 @@ export namespace ExtractionProvenance {
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredArtifact: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
-    readonly migrationRecords: MigrationRecord.ObjectSet;
+    readonly sourceDeclaration: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +86,18 @@ export namespace ExtractionProvenance {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface ExtractionProvenance extends $ObjectTypeDefinition {
     strictProps: ExtractionProvenance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExtractionProvenance';
-    description: 'Provenance record capturing the source repository, revision, and file metrics from which this artifact was extracted.';
+    description: 'Record of verbatim extraction from a source repository, capturing source revision, file count, and byte size.';
     displayName: 'Extraction Provenance';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface ExtractionProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredArtifact: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
-      migrationRecords: $ObjectMetadata.Link<MigrationRecord, true>;
+      sourceDeclaration: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +227,18 @@ export interface ExtractionProvenance extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

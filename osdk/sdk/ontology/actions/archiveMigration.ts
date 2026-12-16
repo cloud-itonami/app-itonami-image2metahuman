@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace archiveMigration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    destinationRepo: {
+      displayName: 'DestinationRepo';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,11 +53,11 @@ export namespace archiveMigration {
       nullable: false;
       type: 'string';
     };
-    isVerbatim: {
-      displayName: 'IsVerbatim';
+    migratedAt: {
+      displayName: 'MigratedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
     migrationId: {
       displayName: 'MigrationId';
@@ -53,20 +65,26 @@ export namespace archiveMigration {
       nullable: false;
       type: 'string';
     };
-    migrationTimestamp: {
-      displayName: 'MigrationTimestamp';
+    migrationWave: {
+      displayName: 'MigrationWave';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceRepo: {
       displayName: 'SourceRepo';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceRevision: {
-      displayName: 'SourceRevision';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +104,14 @@ export namespace archiveMigration {
   };
 
   /**
-   * Archives a migration record, marking it as historical provenance that is no longer active in the current tree.
+   * Archive a completed migration record, marking it as immutable and linking it to the carried declaration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly destinationRepo: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +121,17 @@ export namespace archiveMigration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerbatim?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly migratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly migrationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly migrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly migrationWave?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceRepo: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceRevision: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace archiveMigration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Archives a migration record, marking it as historical provenance that is no longer active in the current tree.
+     * Archive a completed migration record, marking it as immutable and linking it to the carried declaration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: archiveMigration.Params,
@@ -132,29 +156,32 @@ export namespace archiveMigration {
 }
 
 /**
- * Archives a migration record, marking it as historical provenance that is no longer active in the current tree.
+ * Archive a completed migration record, marking it as immutable and linking it to the carried declaration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} destinationRepo
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerbatim]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [migratedAt]
  * @param {ActionParam.PrimitiveType<"string">} migrationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [migrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"integer">} [migrationWave]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceRepo
- * @param {ActionParam.PrimitiveType<"string">} sourceRevision
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface archiveMigration extends ActionDefinition<archiveMigration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'archiveMigration';
-    description: 'Archives a migration record, marking it as historical provenance that is no longer active in the current tree.';
+    description: 'Archive a completed migration record, marking it as immutable and linking it to the carried declaration.';
     displayName: 'Archive Migration';
     modifiedEntities: {
       MigrationRecord: {

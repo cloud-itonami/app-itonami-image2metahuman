@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordExtraction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,6 +59,18 @@ export namespace recordExtraction {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sourcePath: {
       displayName: 'SourcePath';
       multiplicity: false;
@@ -86,9 +104,11 @@ export namespace recordExtraction {
   };
 
   /**
-   * Creates or updates an extraction provenance record capturing source repository, revision, and file metrics.
+   * Record a verbatim extraction event from a source repository, capturing revision, file count, and byte size.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -102,6 +122,10 @@ export namespace recordExtraction {
     readonly fileCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace recordExtraction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates an extraction provenance record capturing source repository, revision, and file metrics.
+     * Record a verbatim extraction event from a source repository, capturing revision, file count, and byte size.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordExtraction.Params,
@@ -132,12 +156,13 @@ export namespace recordExtraction {
 }
 
 /**
- * Creates or updates an extraction provenance record capturing source repository, revision, and file metrics.
+ * Record a verbatim extraction event from a source repository, capturing revision, file count, and byte size.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,6 +170,8 @@ export namespace recordExtraction {
  * @param {ActionParam.PrimitiveType<"timestamp">} [extractedAt]
  * @param {ActionParam.PrimitiveType<"integer">} fileCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"string">} sourceRevision
  * @param {ActionParam.PrimitiveType<"integer">} [totalBytes]
@@ -154,7 +181,7 @@ export namespace recordExtraction {
 export interface recordExtraction extends ActionDefinition<recordExtraction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordExtraction';
-    description: 'Creates or updates an extraction provenance record capturing source repository, revision, and file metrics.';
+    description: 'Record a verbatim extraction event from a source repository, capturing revision, file count, and byte size.';
     displayName: 'Record Extraction';
     modifiedEntities: {
       ExtractionProvenance: {

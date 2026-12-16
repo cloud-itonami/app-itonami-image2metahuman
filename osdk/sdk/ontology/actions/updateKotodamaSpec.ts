@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateKotodamaSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorBehavior: {
+      displayName: 'ActorBehavior';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    constraintCount: {
+      displayName: 'ConstraintCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,28 +59,22 @@ export namespace updateKotodamaSpec {
       nullable: false;
       type: 'string';
     };
-    hasFacsAnimation: {
-      displayName: 'HasFacsAnimation';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    inputModality: {
-      displayName: 'InputModality';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    lodsCovered: {
-      displayName: 'LodsCovered';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    outputModality: {
-      displayName: 'OutputModality';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     specVersion: {
@@ -86,9 +98,15 @@ export namespace updateKotodamaSpec {
   };
 
   /**
-   * Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes.
+   * Update the S-form OaC specification for an avatar generator declaration, recomputing the validation digest.
    */
   export interface Params {
+    readonly actorBehavior: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly constraintCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +117,11 @@ export namespace updateKotodamaSpec {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasFacsAnimation?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly inputModality: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lodsCovered?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly outputModality: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly specVersion: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace updateKotodamaSpec {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes.
+     * Update the S-form OaC specification for an avatar generator declaration, recomputing the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateKotodamaSpec.Params,
@@ -132,21 +148,23 @@ export namespace updateKotodamaSpec {
 }
 
 /**
- * Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes.
+ * Update the S-form OaC specification for an avatar generator declaration, recomputing the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actorBehavior
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} constraintCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasFacsAnimation]
- * @param {ActionParam.PrimitiveType<"string">} inputModality
- * @param {ActionParam.PrimitiveType<"integer">} [lodsCovered]
- * @param {ActionParam.PrimitiveType<"string">} outputModality
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} specVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace updateKotodamaSpec {
 export interface updateKotodamaSpec extends ActionDefinition<updateKotodamaSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateKotodamaSpec';
-    description: 'Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes.';
+    description: 'Update the S-form OaC specification for an avatar generator declaration, recomputing the validation digest.';
     displayName: 'Update Kotodama Specification';
     modifiedEntities: {
       KotodamaSpecification: {
