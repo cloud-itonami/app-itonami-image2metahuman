@@ -15,8 +15,10 @@ export {
   BlueprintManifest,
   ClojureScriptScaffold,
   ExtractionProvenance,
+  RepositoryAnchor,
   KotodamaSpecification,
   MigrationRecord,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

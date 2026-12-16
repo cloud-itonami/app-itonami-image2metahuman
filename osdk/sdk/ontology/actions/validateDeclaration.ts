@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateDeclaration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +29,8 @@ export namespace validateDeclaration {
       nullable: false;
       type: 'string';
     };
-    declaredAt: {
-      displayName: 'DeclaredAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    domainSlug: {
-      displayName: 'DomainSlug';
+    domainCategory: {
+      displayName: 'DomainCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,16 +59,22 @@ export namespace validateDeclaration {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     isicRev5Code: {
       displayName: 'IsicRev5Code';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +92,16 @@ export namespace validateDeclaration {
   };
 
   /**
-   * Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema.
+   * Run validation checks on an avatar generator declaration, producing a validation digest for admission control.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly declarationName: ActionParam.PrimitiveType<'string'>;
 
-    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly domainSlug: ActionParam.PrimitiveType<'string'>;
+    readonly domainCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +111,11 @@ export namespace validateDeclaration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace validateDeclaration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema.
+     * Run validation checks on an avatar generator declaration, producing a validation digest for admission control.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateDeclaration.Params,
@@ -132,29 +140,30 @@ export namespace validateDeclaration {
 }
 
 /**
- * Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema.
+ * Run validation checks on an avatar generator declaration, producing a validation digest for admission control.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} declarationName
- * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
- * @param {ActionParam.PrimitiveType<"string">} domainSlug
+ * @param {ActionParam.PrimitiveType<"string">} domainCategory
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateDeclaration extends ActionDefinition<validateDeclaration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateDeclaration';
-    description: 'Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema.';
+    description: 'Run validation checks on an avatar generator declaration, producing a validation digest for admission control.';
     displayName: 'Validate Declaration';
     modifiedEntities: {
       AvatarGeneratorDeclaration: {

@@ -11,11 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBlueprint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    blueprintId: {
+      displayName: 'BlueprintId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    blueprintName: {
+      displayName: 'BlueprintName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    domainKey: {
+      displayName: 'DomainKey';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,16 +65,16 @@ export namespace registerBlueprint {
       nullable: false;
       type: 'string';
     };
-    manifestId: {
-      displayName: 'ManifestId';
+    isicRev5Code: {
+      displayName: 'IsicRev5Code';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    manifestName: {
-      displayName: 'ManifestName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     registeredAt: {
@@ -59,10 +83,10 @@ export namespace registerBlueprint {
       nullable: true;
       type: 'timestamp';
     };
-    registryCategory: {
-      displayName: 'RegistryCategory';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,19 +101,21 @@ export namespace registerBlueprint {
       nullable: false;
       type: 'string';
     };
-    waveNumber: {
-      displayName: 'WaveNumber';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata.
+   * Register a new blueprint manifest in the ontology, anchoring it to ISIC Rev.5 classification and domain key.
    */
   export interface Params {
+    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
+
+    readonly blueprintName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly domainKey?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,25 +125,23 @@ export namespace registerBlueprint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestId: ActionParam.PrimitiveType<'string'>;
+    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly registryCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waveNumber?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata.
+     * Register a new blueprint manifest in the ontology, anchoring it to ISIC Rev.5 classification and domain key.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBlueprint.Params,
@@ -132,29 +156,32 @@ export namespace registerBlueprint {
 }
 
 /**
- * Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata.
+ * Register a new blueprint manifest in the ontology, anchoring it to ISIC Rev.5 classification and domain key.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} blueprintId
+ * @param {ActionParam.PrimitiveType<"string">} blueprintName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [domainKey]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} manifestId
- * @param {ActionParam.PrimitiveType<"string">} manifestName
+ * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} registryCategory
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [waveNumber]
  */
 export interface registerBlueprint extends ActionDefinition<registerBlueprint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBlueprint';
-    description: 'Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata.';
+    description: 'Register a new blueprint manifest in the ontology, anchoring it to ISIC Rev.5 classification and domain key.';
     displayName: 'Register Blueprint';
     modifiedEntities: {
       BlueprintManifest: {

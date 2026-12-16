@@ -17,30 +17,57 @@ import type {
 
 export namespace BlueprintManifest {
   export type PropertyKeys =
+    | 'blueprintId'
+    | 'blueprintName'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainKey'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'manifestName'
+    | 'isicRev5Code'
+    | 'ontologyVerificationState'
     | 'registeredAt'
-    | 'registryCategory'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waveNumber';
+    | 'validationDigest';
 
   export interface Links {
-    readonly registeredDeclaration: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
+    readonly anchoredDeclarations: AvatarGeneratorDeclaration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'BlueprintId'
+     */
+    readonly blueprintId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BlueprintName'
+     */
+    readonly blueprintName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainKey'
+     */
+    readonly domainKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +95,15 @@ export namespace BlueprintManifest {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'IsicRev5Code'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly isicRev5Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +113,9 @@ export namespace BlueprintManifest {
     /**
      *   property status: active
      *
-     *   display name: 'RegistryCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registryCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace BlueprintManifest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaveNumber'
-     */
-    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
     strictProps: BlueprintManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BlueprintManifest';
-    description: 'The blueprint.edn manifest that registers this artifact in the itonami registry with domain and classification metadata.';
+    description: 'Top-level blueprint.edn manifest that anchors the declaration within the itonami-lib schema and links to ISIC classification.';
     displayName: 'Blueprint Manifest';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registeredDeclaration: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
+      anchoredDeclarations: $ObjectMetadata.Link<AvatarGeneratorDeclaration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,33 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'BlueprintId'
+       */
+      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlueprintName'
+       */
+      blueprintName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainKey'
+       */
+      domainKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +236,15 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'IsicRev5Code'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestName'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +254,9 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistryCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      registryCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface BlueprintManifest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaveNumber'
-       */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.BlueprintManifest';
     status: 'ACTIVE';

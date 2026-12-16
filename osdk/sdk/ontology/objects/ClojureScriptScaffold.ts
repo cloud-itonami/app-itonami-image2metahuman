@@ -18,20 +18,23 @@ import type {
 export namespace ClojureScriptScaffold {
   export type PropertyKeys =
     | 'buildTool'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'frameworkMigrated'
     | 'governanceStatus'
-    | 'hasTests'
-    | 'lastModifiedAt'
+    | 'lastBuildAt'
+    | 'ontologyVerificationState'
     | 'renderedOutput'
+    | 'repositoryAnchorId'
     | 'scaffoldName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingDeclaration: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
+    readonly implementedDeclarations: AvatarGeneratorDeclaration.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +44,12 @@ export namespace ClojureScriptScaffold {
      *   display name: 'BuildTool'
      */
     readonly buildTool: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +77,39 @@ export namespace ClojureScriptScaffold {
     /**
      *   property status: active
      *
+     *   display name: 'FrameworkMigrated'
+     */
+    readonly frameworkMigrated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasTests'
+     *   display name: 'LastBuildAt'
      */
-    readonly hasTests: $PropType['boolean'] | undefined;
+    readonly lastBuildAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RenderedOutput'
      */
     readonly renderedOutput: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ClojureScriptScaffold extends $ObjectTypeDefinition {
     strictProps: ClojureScriptScaffold.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClojureScriptScaffold';
-    description: 'The reagent + re-frame ClojureScript application scaffold that provides the build and rendering shell for the declared pipeline.';
+    description: 'Reagent + re-frame ClojureScript application scaffold entry point, tracking build tooling and rendered output state.';
     displayName: 'ClojureScript Scaffold';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ClojureScriptScaffold extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingDeclaration: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
+      implementedDeclarations: $ObjectMetadata.Link<AvatarGeneratorDeclaration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +185,12 @@ export interface ClojureScriptScaffold extends $ObjectTypeDefinition {
        *   display name: 'BuildTool'
        */
       buildTool: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +218,39 @@ export interface ClojureScriptScaffold extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FrameworkMigrated'
+       */
+      frameworkMigrated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasTests'
+       *   display name: 'LastBuildAt'
        */
-      hasTests: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastBuildAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RenderedOutput'
        */
       renderedOutput: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

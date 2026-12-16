@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExtractionProvenance } from './ExtractionProvenance.js';
+import type { AvatarGeneratorDeclaration } from './AvatarGeneratorDeclaration.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace MigrationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'destinationRepo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerbatim'
+    | 'migratedAt'
     | 'migrationId'
-    | 'migrationTimestamp'
+    | 'migrationWave'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceRepo'
-    | 'sourceRevision'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceProvenance: $SingleLinkAccessor<ExtractionProvenance>;
+    readonly carriedDeclarations: AvatarGeneratorDeclaration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DestinationRepo'
+     */
+    readonly destinationRepo: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +83,9 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerbatim'
+     *   display name: 'MigratedAt'
      */
-    readonly isVerbatim: $PropType['boolean'] | undefined;
+    readonly migratedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationTimestamp'
+     *   display name: 'MigrationWave'
      */
-    readonly migrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly migrationWave: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceRepo'
      */
     readonly sourceRepo: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceRevision'
-     */
-    readonly sourceRevision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     strictProps: MigrationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationRecord';
-    description: 'Record of the extraction event from the source repository, tracking the migration event independently of the current tree state.';
+    description: 'Record of a repository migration event, tracking source, destination, and integrity verification.';
     displayName: 'Migration Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProvenance: $ObjectMetadata.Link<ExtractionProvenance, false>;
+      carriedDeclarations: $ObjectMetadata.Link<AvatarGeneratorDeclaration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DestinationRepo'
+       */
+      destinationRepo: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +224,9 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerbatim'
+       *   display name: 'MigratedAt'
        */
-      isVerbatim: $PropertyDef<'boolean', 'nullable', 'single'>;
+      migratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationTimestamp'
+       *   display name: 'MigrationWave'
        */
-      migrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      migrationWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceRepo'
        */
       sourceRepo: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceRevision'
-       */
-      sourceRevision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,10 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotodamaSpecification } from './KotodamaSpecification.js';
-import type { ExtractionProvenance } from './ExtractionProvenance.js';
-import type { ClojureScriptScaffold } from './ClojureScriptScaffold.js';
 import type { BlueprintManifest } from './BlueprintManifest.js';
+import type { ExtractionProvenance } from './ExtractionProvenance.js';
+import type { KotodamaSpecification } from './KotodamaSpecification.js';
+import type { MigrationRecord } from './MigrationRecord.js';
+import type { ClojureScriptScaffold } from './ClojureScriptScaffold.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +23,37 @@ import type {
 
 export namespace AvatarGeneratorDeclaration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'declarationName'
-    | 'declaredAt'
-    | 'domainSlug'
+    | 'domainCategory'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifests: BlueprintManifest.ObjectSet;
+    readonly anchorBlueprint: $SingleLinkAccessor<BlueprintManifest>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly carryingMigration: $SingleLinkAccessor<MigrationRecord>;
+    readonly implementingScaffold: $SingleLinkAccessor<ClojureScriptScaffold>;
     readonly provenanceRecords: ExtractionProvenance.ObjectSet;
-    readonly scaffolds: ClojureScriptScaffold.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly specifications: KotodamaSpecification.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +69,9 @@ export namespace AvatarGeneratorDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredAt'
+     *   display name: 'DomainCategory'
      */
-    readonly declaredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainSlug'
-     */
-    readonly domainSlug: $PropType['string'] | undefined;
+    readonly domainCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +99,21 @@ export namespace AvatarGeneratorDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsicRev5Code'
      */
     readonly isicRev5Code: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +156,7 @@ export interface AvatarGeneratorDeclaration extends $ObjectTypeDefinition {
     strictProps: AvatarGeneratorDeclaration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AvatarGeneratorDeclaration';
-    description: 'The top-level declaration artifact that describes the photo-to-MetaHuman avatar generation pipeline without implementing it.';
+    description: 'A formal claim describing an autonomous actor that takes a photograph and produces a MetaHuman DNA calibration with FACS facial animation, LOD0–LOD3 meshes, and multi-layer skin SS';
     displayName: 'Avatar Generator Declaration';
     icon: {
       type: 'blueprint';
@@ -152,21 +165,30 @@ export interface AvatarGeneratorDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifests: $ObjectMetadata.Link<BlueprintManifest, true>;
+      anchorBlueprint: $ObjectMetadata.Link<BlueprintManifest, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      carryingMigration: $ObjectMetadata.Link<MigrationRecord, false>;
+      implementingScaffold: $ObjectMetadata.Link<ClojureScriptScaffold, false>;
       provenanceRecords: $ObjectMetadata.Link<ExtractionProvenance, true>;
-      scaffolds: $ObjectMetadata.Link<ClojureScriptScaffold, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       specifications: $ObjectMetadata.Link<KotodamaSpecification, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +204,9 @@ export interface AvatarGeneratorDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredAt'
+       *   display name: 'DomainCategory'
        */
-      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainSlug'
-       */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +234,21 @@ export interface AvatarGeneratorDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsicRev5Code'
        */
       isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

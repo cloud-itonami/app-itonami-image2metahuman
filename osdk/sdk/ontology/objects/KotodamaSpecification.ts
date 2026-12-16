@@ -17,24 +17,44 @@ import type {
 
 export namespace KotodamaSpecification {
   export type PropertyKeys =
+    | 'actorBehavior'
+    | 'canonicalTargetId'
+    | 'constraintCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasFacsAnimation'
-    | 'inputModality'
-    | 'lodsCovered'
-    | 'outputModality'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'specVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringDeclaration: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
+    readonly governingDeclaration: $SingleLinkAccessor<AvatarGeneratorDeclaration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorBehavior'
+     */
+    readonly actorBehavior: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConstraintCount'
+     */
+    readonly constraintCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +88,21 @@ export namespace KotodamaSpecification {
     /**
      *   property status: active
      *
-     *   display name: 'HasFacsAnimation'
+     *   display name: 'LastUpdated'
      */
-    readonly hasFacsAnimation: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputModality'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inputModality: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LodsCovered'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lodsCovered: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OutputModality'
-     */
-    readonly outputModality: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KotodamaSpecification extends $ObjectTypeDefinition {
     strictProps: KotodamaSpecification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaSpecification';
-    description: 'The kotodama.jsonld artifact that formally describes the autonomous actor behavior, inputs, and outputs of the declared avatar generation pipeline.';
+    description: 'S-form OaC specification describing the autonomous actor behavior, constraints, and governance rules for the avatar generation pipeline.';
     displayName: 'Kotodama Specification';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,36 @@ export interface KotodamaSpecification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringDeclaration: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
+      governingDeclaration: $ObjectMetadata.Link<AvatarGeneratorDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorBehavior'
+       */
+      actorBehavior: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConstraintCount'
+       */
+      constraintCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +223,21 @@ export interface KotodamaSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasFacsAnimation'
+       *   display name: 'LastUpdated'
        */
-      hasFacsAnimation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputModality'
+       *   display name: 'OntologyVerificationState'
        */
-      inputModality: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LodsCovered'
+       *   display name: 'RepositoryAnchorId'
        */
-      lodsCovered: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OutputModality'
-       */
-      outputModality: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-image2metahuman under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objAvatarGeneratorDeclaration = defineObject({
   apiName: "AvatarGeneratorDeclaration",
   displayName: "Avatar Generator Declaration",
   pluralDisplayName: "Avatar Generator Declarations",
-  description: "The top-level declaration artifact that describes the photo-to-MetaHuman avatar generation pipeline without implementing it.",
+  description: "A formal claim describing an autonomous actor that takes a photograph and produces a MetaHuman DNA calibration with FACS facial animation, LOD0–LOD3 meshes, and multi-layer skin SS",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,41 @@ export const objAvatarGeneratorDeclaration = defineObject({
     entityId: str(),
     declarationName: str(),
     isicRev5Code: str(),
-    domainSlug: str(),
-    declaredAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    domainCategory: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBlueprintManifest = defineObject({
+  apiName: "BlueprintManifest",
+  displayName: "Blueprint Manifest",
+  pluralDisplayName: "Blueprint Manifests",
+  description: "Top-level blueprint.edn manifest that anchors the declaration within the itonami-lib schema and links to ISIC classification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    blueprintId: str(),
+    blueprintName: str(),
+    isicRev5Code: str(),
+    domainKey: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +180,7 @@ export const objExtractionProvenance = defineObject({
   apiName: "ExtractionProvenance",
   displayName: "Extraction Provenance",
   pluralDisplayName: "Extraction Provenances",
-  description: "Provenance record capturing the source repository, revision, and file metrics from which this artifact was extracted.",
+  description: "Record of verbatim extraction from a source repository, capturing source revision, file count, and byte size.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,10 +191,13 @@ export const objExtractionProvenance = defineObject({
     fileCount: int(),
     totalBytes: int(),
     extractedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,69 +207,23 @@ export const objKotodamaSpecification = defineObject({
   apiName: "KotodamaSpecification",
   displayName: "Kotodama Specification",
   pluralDisplayName: "Kotodama Specifications",
-  description: "The kotodama.jsonld artifact that formally describes the autonomous actor behavior, inputs, and outputs of the declared avatar generation pipeline.",
+  description: "S-form OaC specification describing the autonomous actor behavior, constraints, and governance rules for the avatar generation pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     specVersion: str(),
-    inputModality: str(),
-    outputModality: str(),
-    lodsCovered: int(),
-    hasFacsAnimation: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objClojureScriptScaffold = defineObject({
-  apiName: "ClojureScriptScaffold",
-  displayName: "ClojureScript Scaffold",
-  pluralDisplayName: "ClojureScript Scaffolds",
-  description: "The reagent + re-frame ClojureScript application scaffold that provides the build and rendering shell for the declared pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    scaffoldName: str(),
-    buildTool: str(),
-    renderedOutput: str(),
-    hasTests: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBlueprintManifest = defineObject({
-  apiName: "BlueprintManifest",
-  displayName: "Blueprint Manifest",
-  pluralDisplayName: "Blueprint Manifests",
-  description: "The blueprint.edn manifest that registers this artifact in the itonami registry with domain and classification metadata.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    manifestId: str(),
-    manifestName: str(),
-    registryCategory: str(),
-    waveNumber: int(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    actorBehavior: str(),
+    constraintCount: int(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,7 +233,7 @@ export const objMigrationRecord = defineObject({
   apiName: "MigrationRecord",
   displayName: "Migration Record",
   pluralDisplayName: "Migration Records",
-  description: "Record of the extraction event from the source repository, tracking the migration event independently of the current tree state.",
+  description: "Record of a repository migration event, tracking source, destination, and integrity verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,43 +241,73 @@ export const objMigrationRecord = defineObject({
     entityId: str(),
     migrationId: str(),
     sourceRepo: str(),
-    sourceRevision: str(),
-    migrationTimestamp: ts(),
-    isVerbatim: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    destinationRepo: str(),
+    migrationWave: int(),
+    migratedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDeclaresGenerator = defineLink({
-  apiName: "declaresGenerator",
+export const objClojureScriptScaffold = defineObject({
+  apiName: "ClojureScriptScaffold",
+  displayName: "ClojureScript Scaffold",
+  pluralDisplayName: "ClojureScript Scaffolds",
+  description: "Reagent + re-frame ClojureScript application scaffold entry point, tracking build tooling and rendered output state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    scaffoldName: str(),
+    buildTool: str(),
+    renderedOutput: str(),
+    frameworkMigrated: bool(),
+    lastBuildAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkBlueprintAnchorsDeclaration = defineLink({
+  apiName: "blueprintAnchorsDeclaration",
   one: {
-    object: objAvatarGeneratorDeclaration,
+    object: objBlueprintManifest,
     metadata: {
-      apiName: "specifications",
-      displayName: "specifications",
-      pluralDisplayName: "specifications",
+      apiName: "anchoredDeclarations",
+      displayName: "anchoredDeclarations",
+      pluralDisplayName: "anchoredDeclarations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotodamaSpecification,
+    object: objAvatarGeneratorDeclaration,
     metadata: {
-      apiName: "declaringDeclaration",
-      displayName: "declaringDeclaration",
-      pluralDisplayName: "declaringDeclaration",
+      apiName: "anchorBlueprint",
+      displayName: "anchorBlueprint",
+      pluralDisplayName: "anchorBlueprint",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasExtractionProvenance = defineLink({
-  apiName: "hasExtractionProvenance",
+export const linkDeclarationHasProvenance = defineLink({
+  apiName: "declarationHasProvenance",
   one: {
     object: objAvatarGeneratorDeclaration,
     metadata: {
@@ -261,95 +320,141 @@ export const linkHasExtractionProvenance = defineLink({
   toMany: {
     object: objExtractionProvenance,
     metadata: {
-      apiName: "declaredArtifact",
-      displayName: "declaredArtifact",
-      pluralDisplayName: "declaredArtifact",
+      apiName: "sourceDeclaration",
+      displayName: "sourceDeclaration",
+      pluralDisplayName: "sourceDeclaration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContainsScaffold = defineLink({
-  apiName: "containsScaffold",
+export const linkDeclarationGovernsSpecification = defineLink({
+  apiName: "declarationGovernsSpecification",
   one: {
     object: objAvatarGeneratorDeclaration,
     metadata: {
-      apiName: "scaffolds",
-      displayName: "scaffolds",
-      pluralDisplayName: "scaffolds",
+      apiName: "specifications",
+      displayName: "specifications",
+      pluralDisplayName: "specifications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objClojureScriptScaffold,
+    object: objKotodamaSpecification,
     metadata: {
-      apiName: "containingDeclaration",
-      displayName: "containingDeclaration",
-      pluralDisplayName: "containingDeclaration",
+      apiName: "governingDeclaration",
+      displayName: "governingDeclaration",
+      pluralDisplayName: "governingDeclaration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegisteredByManifest = defineLink({
-  apiName: "registeredByManifest",
+export const linkMigrationCarriesDeclaration = defineLink({
+  apiName: "migrationCarriesDeclaration",
   one: {
-    object: objAvatarGeneratorDeclaration,
-    metadata: {
-      apiName: "manifests",
-      displayName: "manifests",
-      pluralDisplayName: "manifests",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBlueprintManifest,
-    metadata: {
-      apiName: "registeredDeclaration",
-      displayName: "registeredDeclaration",
-      pluralDisplayName: "registeredDeclaration",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMigratedFrom = defineLink({
-  apiName: "migratedFrom",
-  one: {
-    object: objExtractionProvenance,
-    metadata: {
-      apiName: "migrationRecords",
-      displayName: "migrationRecords",
-      pluralDisplayName: "migrationRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objMigrationRecord,
     metadata: {
-      apiName: "sourceProvenance",
-      displayName: "sourceProvenance",
-      pluralDisplayName: "sourceProvenance",
+      apiName: "carriedDeclarations",
+      displayName: "carriedDeclarations",
+      pluralDisplayName: "carriedDeclarations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarGeneratorDeclaration,
+    metadata: {
+      apiName: "carryingMigration",
+      displayName: "carryingMigration",
+      pluralDisplayName: "carryingMigration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionValidateDeclaration = defineCreateObjectAction({
-  objectType: objAvatarGeneratorDeclaration,
-  apiName: "validate-declaration",
-  displayName: "Validate Declaration",
-  description: "Validates the structural integrity and ISIC Rev.5 classification of an avatar generator declaration against the registry schema.",
+export const linkScaffoldImplementsDeclaration = defineLink({
+  apiName: "scaffoldImplementsDeclaration",
+  one: {
+    object: objClojureScriptScaffold,
+    metadata: {
+      apiName: "implementedDeclarations",
+      displayName: "implementedDeclarations",
+      pluralDisplayName: "implementedDeclarations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarGeneratorDeclaration,
+    metadata: {
+      apiName: "implementingScaffold",
+      displayName: "implementingScaffold",
+      pluralDisplayName: "implementingScaffold",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "image2metahumanAvatarDeclarationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "image2metahumanAvatarDeclarationGovernedRecords",
+      displayName: "image2metahumanAvatarDeclarationGovernedRecords",
+      pluralDisplayName: "image2metahumanAvatarDeclarationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarGeneratorDeclaration,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "image2metahumanAvatarDeclarationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "image2metahumanAvatarDeclarationDomainItems",
+      displayName: "image2metahumanAvatarDeclarationDomainItems",
+      pluralDisplayName: "image2metahumanAvatarDeclarationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarGeneratorDeclaration,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterBlueprint = defineCreateObjectAction({
+  objectType: objBlueprintManifest,
+  apiName: "register-blueprint",
+  displayName: "Register Blueprint",
+  description: "Register a new blueprint manifest in the ontology, anchoring it to ISIC Rev.5 classification and domain key.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    declarationName: reqStr(),
+    blueprintId: reqStr(),
+    blueprintName: reqStr(),
     isicRev5Code: reqStr(),
-    domainSlug: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,7 +467,7 @@ export const actionRecordExtraction = defineCreateObjectAction({
   objectType: objExtractionProvenance,
   apiName: "record-extraction",
   displayName: "Record Extraction",
-  description: "Creates or updates an extraction provenance record capturing source repository, revision, and file metrics.",
+  description: "Record a verbatim extraction event from a source repository, capturing revision, file count, and byte size.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -381,13 +486,13 @@ export const actionUpdateKotodamaSpec = defineCreateObjectAction({
   objectType: objKotodamaSpecification,
   apiName: "update-kotodama-spec",
   displayName: "Update Kotodama Specification",
-  description: "Updates the kotodama.jsonld specification with new input/output modality declarations or LOD coverage changes.",
+  description: "Update the S-form OaC specification for an avatar generator declaration, recomputing the validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     specVersion: reqStr(),
-    inputModality: reqStr(),
-    outputModality: reqStr(),
+    actorBehavior: reqStr(),
+    constraintCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,17 +501,17 @@ export const actionUpdateKotodamaSpec = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterBlueprint = defineCreateObjectAction({
-  objectType: objBlueprintManifest,
-  apiName: "register-blueprint",
-  displayName: "Register Blueprint",
-  description: "Registers or updates a blueprint manifest in the itonami registry catalog with domain and classification metadata.",
+export const actionValidateDeclaration = defineCreateObjectAction({
+  objectType: objAvatarGeneratorDeclaration,
+  apiName: "validate-declaration",
+  displayName: "Validate Declaration",
+  description: "Run validation checks on an avatar generator declaration, producing a validation digest for admission control.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    manifestId: reqStr(),
-    manifestName: reqStr(),
-    registryCategory: reqStr(),
+    declarationName: reqStr(),
+    isicRev5Code: reqStr(),
+    domainCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +524,13 @@ export const actionArchiveMigration = defineCreateObjectAction({
   objectType: objMigrationRecord,
   apiName: "archive-migration",
   displayName: "Archive Migration",
-  description: "Archives a migration record, marking it as historical provenance that is no longer active in the current tree.",
+  description: "Archive a completed migration record, marking it as immutable and linking it to the carried declaration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     migrationId: reqStr(),
     sourceRepo: reqStr(),
-    sourceRevision: reqStr(),
+    destinationRepo: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
